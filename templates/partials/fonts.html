@@ -1,0 +1,8 @@
+{% load static %}{% if local_fonts %}
+    <link href="{% static 'css/fonts.local.css' %}" rel="stylesheet">
+{% else %}
+    <!-- Временный fallback до установки локальных шрифтов (python manage.py install_fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Black+Ops+One&family=Racing+Sans+One&family=Barlow+Condensed:wght@300;600&family=Noto+Sans:wght@400;600&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+{% endif %}

@@ -1,0 +1,61 @@
+.acc-history-heading {
+    color: #f5f5f5;
+    margin: 1.5rem 0 .7rem;
+}
+.acc-history-page-header {
+    display: flex;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: .8rem;
+}
+.acc-history-page-header .section-title { margin: 0; }
+.acc-history-list {
+    display: grid;
+    gap: .7rem;
+    margin-block: .65rem 1.25rem;
+}
+.acc-history-list .acc-history-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: .65rem 1rem;
+    padding: .8rem 1rem;
+    background: var(--carbon, #2e2e2e);
+    border: 1px solid #4b4b4b;
+    border-left: 4px solid var(--porsche-gold, #fdb913);
+    overflow-wrap: anywhere;
+}
+.acc-history-row a, .acc-history-result strong {
+    color: var(--porsche-gold, #fdb913);
+}
+.acc-history-row a { text-decoration: none; font-size: 1.2rem; }
+.acc-history-row a:hover { text-decoration: underline; }
+.acc-history-row :is(a, summary):focus-visible {
+    outline: 2px solid var(--porsche-gold, #fdb913);
+    outline-offset: 3px;
+}
+.acc-history-row small {
+    display: block;
+    margin-top: .15rem;
+    color: #d7d7d7;
+}
+.acc-history-result { text-align: right; font-variant-numeric: tabular-nums; }
+.acc-history-row details {
+    grid-column: 1 / -1;
+    border-top: 1px solid #535353;
+    padding-top: .55rem;
+}
+.acc-history-row summary {
+    width: fit-content;
+    color: #f5f5f5;
+    cursor: pointer;
+}
+.acc-history-row summary::marker { color: var(--porsche-gold, #fdb913); }
+.acc-history-row details ul { margin: .45rem 0 0; padding-left: 1.15rem; }
+.acc-history-row details li + li { margin-top: .25rem; }
+.acc-history-list > p { margin: 0; color: #d7d7d7; }
+
+@media (max-width: 540px) {
+    .acc-history-list .acc-history-row { grid-template-columns: minmax(0, 1fr); }
+    .acc-history-result { text-align: left; }
+}

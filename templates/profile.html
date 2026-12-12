@@ -1,0 +1,213 @@
+{% extends 'layouts/app.html' %}
+{% load static shop_tags %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block head %}
+    <link rel="stylesheet" href="{% static 'css/acc-podium.css' %}">
+    <link rel="stylesheet" href="{% static 'css/acc-history.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+{% endblock %}
+
+{# сообщения выводим в колонке с формой, как в исходной версии #}
+{% block messages %}{% endblock %}
+
+{% block content %}
+    <section class="events">
+        <h2 class="section-title">🏁 ЛИЧНЫЙ КАБИНЕТ</h2>
+        <p class="lead">Ваша гоночная лицензия и история заказов.</p>
+
+        <div class="cabinet-grid">
+            <div class="license-card">
+                <div class="license-top">
+                    <div class="license-title">RACING LICENSE</div>
+                    <div class="license-number">{{ user.license_number|default:'—' }}</div>
+                </div>
+                <div class="license-body">
+                    <div class="license-photo">
+                        {% if user.avatar %}
+                            <img id="avatarPreview" src="{{ user.avatar.url }}" alt="Аватар">
+                        {% else %}
+                            <div id="avatarFallback">{{ user.initials }}</div>
+                            <img id="avatarPreview" src="" alt="Аватар" style="display:none;">
+                        {% endif %}
+                    </div>
+                    <div class="license-data">
+                        <div class="lic-row"><span class="lic-label">Фамилия</span><span class="lic-value">{{ user.last_name|default:'—' }}</span></div>
+                        <div class="lic-row"><span class="lic-label">Имя</span><span class="lic-value">{{ user.name|default:'—' }}</span></div>
+                        <div class="lic-row"><span class="lic-label">Дата рождения</span><span class="lic-value">{{ user.birth_date|date:'d.m.Y'|default:'—' }}</span></div>
+                        <div class="lic-row"><span class="lic-label">Телефон</span><span class="lic-value">{{ user.phone|default:'—' }}</span></div>
+                        <div class="lic-row"><span class="lic-label">Класс</span><span class="lic-value">{{ user.license_class|default:'B' }}</span></div>
+                        <div class="lic-row"><span class="lic-label">Срок</span><span class="lic-value">{{ user.license_expires_at|date:'m.Y'|default:'—' }}</span></div>
+                    </div>
+                </div>
+                <div class="license-bottom">
+                    <svg id="licenseBarcode" class="barcode-svg" data-code="{{ user.license_number|default:'' }}" aria-hidden="true"></svg>
+                    <div class="lic-note">Nürburg Coffee · PIT STOP</div>
+                </div>
+            </div>
+
+            <div class="cabinet-form">
+                {% include 'partials/messages.html' %}
+                {% include 'partials/form_errors.html' %}
+
+                <div class="profile-security-line">
+                    <div>
+                        <strong>Безопасность аккаунта</strong>
+                        <span>Смена пароля с подтверждением текущего</span>
+                    </div>
+                    <a class="auth-back" href="{% url 'accounts:password_change' %}">СМЕНИТЬ ПАРОЛЬ →</a>
+                </div>
+                <h3 class="subhead">Редактирование профиля</h3>
+                <form method="post" action="{% url 'accounts:profile' %}" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="form-row">
+                        <div>
+                            <label><b>Фамилия</b><br>
+                                {{ form.last_name }}
+                            </label>
+                        </div>
+                        <div>
+                            <label><b>Имя</b><br>
+                                {{ form.name }}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row mt-14">
+                        <div>
+                            <label><b>Дата рождения</b><br>
+                                {{ form.birth_date }}
+                            </label>
+                        </div>
+                        <div>
+                            <label><b>E mail</b><br>
+                                {{ form.email }}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-row mt-14">
+                        <div>
+                            <label><b>Телефон</b><br>
+                                {{ form.phone }}
+                            </label>
+                        </div>
+                        <div>
+                            <label><b>Класс лицензии</b><br>
+                                {{ form.license_class }}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="profile-actions mt-14">
+                        {{ form.avatar }}
+                        <button type="button" class="btn-small avatar-upload-btn" id="avatarChoose">ЗАГРУЗИТЬ ФОТО</button>
+                        <button class="newsletter-btn" type="submit">СОХРАНИТЬ ПРОФИЛЬ</button>
+                    </div>
+                    <div id="avatarName" class="phone-hint"></div>
+                </form>
+            </div>
+        </div>
+
+        <div class="finish-flag"></div>
+
+        <h3 class="subhead">История заказов</h3>
+        {% for order in orders %}
+            <div class="order-card">
+                <div><strong>Заказ №{{ order.pk }}</strong> от {{ order.created_at|date:'d.m.Y H:i' }}</div>
+                <div>Сумма: {{ order.total|rub }} ₽</div>
+                <div>Статус: {{ order.get_status_display }}</div>
+                <div>Состав:</div>
+                <ul>
+                    {% for item in order.items.all %}
+                        <li>{{ item.product.name }} x{{ item.quantity }} = {{ item.subtotal|rub }} ₽</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% empty %}
+            <p>У вас пока нет заказов.</p>
+        {% endfor %}
+        <section class="acc-panel" aria-labelledby="profile-acc">
+            <h3 class="subhead" id="profile-acc">Соревнования ACC</h3>
+            <p class="acc-history-summary">Результатов с итоговым местом <strong>{{ placed_count }}</strong></p>
+            <dl class="acc-podium" aria-label="Призовые места">
+                {% for place, count in podium %}
+                <div class="acc-podium__step acc-podium__step--{{ place }}">
+                    <dt><span class="acc-podium__rank">{{ place }}</span> место</dt>
+                    <dd><strong>{{ count }}</strong><span>В зачёте</span></dd>
+                </div>
+                {% endfor %}
+            </dl>
+            <h4 class="acc-history-heading">Последние соревнования</h4>
+            {% include 'accounts/racing_entries.html' with entries=recent_entries recent_only=True %}
+            <div class="acc-actions">
+                <a class="btn btn-secondary" href="{% url 'accounts:profile' %}?tab=racing">Все мои заезды</a>
+                {% if steam_account %}
+                    <strong>Steam привязан</strong>
+                {% else %}
+                    <form method="post" action="{% url 'racing:steam_start' %}">
+                        {% csrf_token %}
+                        <button class="btn btn-primary" type="submit">Привязать Steam</button>
+                    </form>
+                {% endif %}
+                <a class="btn btn-secondary" href="{% url 'racing:list' %}">Соревнования</a>
+                {% if request.user.is_staff %}
+                    <a class="btn btn-secondary" href="{% url 'admin:index' %}">Администрирование</a>
+                {% endif %}
+            </div>
+        </section>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Загрузка аватара + предпросмотр
+(function(){
+  const input = document.getElementById('avatarInput');
+  const btn = document.getElementById('avatarChoose');
+  const img = document.getElementById('avatarPreview');
+  const fallback = document.getElementById('avatarFallback');
+  const nameBox = document.getElementById('avatarName');
+
+  if (btn) {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (input) input.click();
+    });
+  }
+
+  if (input) {
+    input.addEventListener('change', () => {
+      const file = input.files && input.files[0];
+      if (!file) return;
+
+      if (nameBox) nameBox.textContent = file.name;
+
+      if (img) {
+        img.src = URL.createObjectURL(file);
+        img.style.display = 'block';
+      }
+      if (fallback) fallback.style.display = 'none';
+    });
+  }
+})();
+
+// Штрихкод из номера лицензии
+(function(){
+  const svg = document.getElementById('licenseBarcode');
+  if (!svg) return;
+  const code = svg.getAttribute('data-code') || '';
+  if (!code) { svg.style.display = 'none'; return; }
+  if (typeof JsBarcode === 'undefined') return;
+
+  JsBarcode(svg, code, {
+    format: 'CODE128',
+    displayValue: false,
+    lineColor: '#f5f5f5',
+    background: 'transparent',
+    width: 2,
+    height: 40,
+    margin: 0
+  });
+})();
+</script>
+{% endblock %}
+

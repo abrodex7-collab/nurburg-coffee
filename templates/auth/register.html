@@ -1,0 +1,25 @@
+{% extends 'layouts/auth.html' %}
+{% block title %}Регистрация · Nürburg Coffee{% endblock %}
+{% block auth_kind %}РЕГИСТРАЦИЯ ПИЛОТА{% endblock %}
+{% block content %}
+<div class="auth-kicker">02 / РЕГИСТРАЦИЯ ПИЛОТА</div>
+<h1 class="auth-title">ПОЛУЧИТЬ ДОПУСК<span>.</span></h1>
+<p class="auth-intro">Создайте аккаунт и получите персональную гоночную лицензию.</p>
+{% if form.non_field_errors %}<div class="auth-alert" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+<form method="post" action="{% url 'accounts:register' %}" class="auth-form">
+  {% csrf_token %}
+  <div class="auth-fields-grid">
+    {% for field in form %}
+      <div class="auth-field {% if field.errors %}has-error{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label|upper }}{% if field.field.required %} <span class="required">*</span>{% endif %}</label>
+        {{ field }}
+        {% if field.name == 'phone' %}<small>89XXXXXXXXX или +79XXXXXXXXX</small>{% endif %}
+        {% for error in field.errors %}<div class="auth-field-error">{{ error }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="auth-hint">Пароль не короче 8 символов, не слишком простой и не только из цифр.</div>
+  <button type="submit" class="auth-submit">СОЗДАТЬ АККАУНТ <span aria-hidden="true">↗</span></button>
+</form>
+<div class="auth-switch">Уже есть аккаунт? <a href="{% url 'accounts:login_view' %}">Войти →</a></div>
+{% endblock %}

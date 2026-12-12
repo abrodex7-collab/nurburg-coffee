@@ -1,0 +1,28 @@
+{% load static %}{% comment %}
+    Модальное окно со сводкой о позиции (общее для главной и меню).
+    Параметры include: cart_href — куда ведёт кнопка корзины, cart_label — её подпись.
+    Данные подгружаются из /api/products/<slug>/ скриптом static/js/product-modal.js.
+{% endcomment %}
+<div id="product-modal" class="modal" aria-hidden="true"
+     data-img-base="{% static 'assets/img/' %}"
+     data-api-url="{% url 'shop:product_api' slug='__slug__' %}"
+     data-product-url="{% url 'shop:product_detail' slug='__slug__' %}">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-label="Подробнее о позиции">
+        <button type="button" class="modal-close" id="pmClose" aria-label="Закрыть">&times;</button>
+        <h2 id="pm_title" class="modal-title"></h2>
+        <div id="pm_meta" class="modal-meta"></div>
+        <img id="pm_img" class="modal-img" alt="Фото позиции">
+        <p id="pm_desc" class="modal-desc"></p>
+        <h3 class="subhead">Ингредиенты</h3>
+        <ul id="pm_ing" class="list-wide"></ul>
+        <p id="pm_all" class="muted-note hidden"></p>
+        <h3 class="subhead">Совет PIT STOP</h3>
+        <p id="pm_pair" class="p-wide"></p>
+        <h3 id="pm_story_title" class="modal-story-title"></h3>
+        <p id="pm_story" class="modal-story"></p>
+        <div class="mt-14">
+            <a id="pm_more" href="#" class="btn btn-secondary">ПОДРОБНЕЕ</a>
+            <a href="{{ cart_href }}" class="btn btn-primary">{{ cart_label }}</a>
+        </div>
+    </div>
+</div>

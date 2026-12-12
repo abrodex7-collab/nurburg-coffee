@@ -1,0 +1,81 @@
+{% extends 'layouts/app.html' %}
+{% load static %}
+
+{% block title %}Отзывы{% endblock %}
+
+{% block head %}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+{% endblock %}
+
+{# сообщения выводим внутри колонки с формой, как в исходной версии #}
+{% block messages %}{% endblock %}
+
+{% block content %}
+    <section class="events">
+        <h2 class="section-title">💬 ОТЗЫВЫ И КОММЕНТАРИИ</h2>
+        <p class="lead">Оставьте отзыв о напитках, десертах или атмосфере.</p>
+
+        <div class="reviews-wrap">
+            <div class="review-form">
+                {% include 'partials/messages.html' %}
+
+                {% if user.is_authenticated %}
+                    <form id="reviewForm" method="post" action="{% url 'shop:reviews' %}">
+                        {% csrf_token %}
+
+                        <div class="form-row">
+                            <div>
+                                <label><b>Тема</b><br>
+                                    {{ form.topic }}
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mt-14">
+                            <label><b>Отзыв</b><br>
+                                {{ form.text }}
+                            </label>
+                        </div>
+
+                        <div class="captcha-line">
+                            <div class="captcha-box" id="captchaBox" aria-label="Код защиты"
+                                 data-url="{% url 'shop:reviews_captcha' %}">{{ captcha_svg|safe }}</div>
+                            <input id="captchaInput" class="input input-small" type="text" name="captcha"
+                                   placeholder="Код" autocomplete="off" required>
+                            <button class="btn-small" id="regenCaptcha" type="button">ОБНОВИТЬ</button>
+                        </div>
+
+                        <button type="submit" class="newsletter-btn mt-14">ОТПРАВИТЬ</button>
+
+                        {% include 'partials/form_errors.html' %}
+
+                        <div id="msg"></div>
+                    </form>
+                {% else %}
+                    <div class="muted-note">
+                        Чтобы оставить отзыв, нужно войти в аккаунт.
+                    </div>
+                    <div class="mt-14">
+                        <a href="{% url 'accounts:login_view' %}?next={% url 'shop:reviews' %}" class="btn btn-primary">ВОЙТИ</a>
+                        <a href="{% url 'accounts:register' %}" class="btn btn-secondary">РЕГИСТРАЦИЯ</a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="review-list" id="reviewList">
+                {% for review in reviews %}
+                    <div class="review-item">
+                        <div class="meta"><b>{{ review.user.name }}</b> · {{ review.created_at|date:'d.m.Y' }}</div>
+                        <div class="text">{{ review.text }}</div>
+                    </div>
+                {% empty %}
+                    <div class="review-item">Пока нет отзывов. Будьте первым!</div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/reviews.js' %}"></script>
+{% endblock %}

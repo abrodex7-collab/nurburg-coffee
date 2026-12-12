@@ -1,0 +1,20 @@
+{% load racing_time %}
+    <section class="acc-panel acc-board" aria-labelledby="acc-leaderboard">
+        <h2 class="subhead" id="acc-leaderboard">{% if competition.mode == 'race' %}Финишный протокол{% elif competition.finalized_at %}Итоговый топ-10{% else %}Текущий топ-10{% endif %}</h2>
+        {% if leaders %}
+            <table class="acc-times">
+                <thead><tr><th scope="col">Место</th><th scope="col">Гонщик</th><th scope="col">Лучший круг</th></tr></thead>
+                <tbody>
+                    {% for entry in leaders %}
+                    <tr>
+                        <td>{{ entry.place|default:forloop.counter }}</td>
+                        <th scope="row">{{ entry.nickname }}{% if competition.mode == 'race' %}<br><small>Кругов: {{ entry.lap_count }}</small>{% endif %}</th>
+                        <td>{% if entry.best %}{{ entry.best|lap_time }}{% else %}—{% endif %}{% if entry.provisional %}<br><small>Предварительно</small>{% endif %}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>{% if competition.mode == 'race' %}Финишный отчёт ACC пока недоступен.{% else %}Зачётных кругов пока нет.{% endif %}</p>
+        {% endif %}
+    </section>

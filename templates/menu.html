@@ -1,0 +1,109 @@
+{% extends 'layouts/app.html' %}
+{% load static l10n shop_tags %}
+
+{% block title %}Меню{% endblock %}
+
+{% block content %}
+    <section class="events">
+        <h2 class="section-title">☕ МЕНЮ: ПОВОРОТЫ И ПРЯМЫЕ NORDSCHLEIFE</h2>
+        <p class="lead">
+            <b>Идея:</b> каждый кофе — это <b>поворот</b> Nordschleife. Десерты — это <b>прямые</b>.
+        </p>
+
+        <div class="menu-table-scroll" role="region" aria-label="Таблица кофейных напитков" tabindex="0">
+        <table class="menu-table">
+            <caption>Кофе · Повороты</caption>
+            <thead>
+                <tr>
+                    <th>Поворот</th>
+                    <th>Интенсивность</th>
+                    <th>Вкус</th>
+                    <th>Цена</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for coffee in coffees %}
+                <tr class="menu-row js-product-open" data-slug="{{ coffee.slug }}" data-type="{{ coffee.type }}"
+                    data-name="{{ coffee.name }}" data-price="{{ coffee.price|unlocalize }}"
+                    data-desc="{{ coffee.description }}" data-img="{{ coffee.image }}"
+                    data-intensity="{{ coffee.intensity|default_if_none:'' }}">
+                    <td data-label="Поворот"><b>{{ coffee.name }}</b></td>
+                    <td data-label="Интенсивность">{{ coffee.intensity|default_if_none:'—' }}/10</td>
+                    <td data-label="Вкус">{{ coffee.description }}</td>
+                    <td data-label="Цена">{{ coffee.price|rub }} ₽</td>
+                    <td data-label="Действие">
+                        <button type="button" class="btn-small add-to-cart-btn" data-product-id="{{ coffee.pk|unlocalize }}"
+                                data-name="{{ coffee.name }}" data-price="{{ coffee.price|unlocalize }}"
+                                data-image="{{ coffee.image }}">ДОБАВИТЬ</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        </div>
+
+        <div class="menu-table-scroll" role="region" aria-label="Таблица десертов" tabindex="0">
+        <table class="menu-table">
+            <caption>Десерты · Прямые</caption>
+            <thead>
+                <tr>
+                    <th>Прямая</th>
+                    <th>Описание</th>
+                    <th>Цена</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dessert in desserts %}
+                <tr class="menu-row js-product-open" data-slug="{{ dessert.slug }}" data-type="{{ dessert.type }}"
+                    data-name="{{ dessert.name }}" data-price="{{ dessert.price|unlocalize }}"
+                    data-desc="{{ dessert.description }}" data-img="{{ dessert.image }}">
+                    <td data-label="Прямая"><b>{{ dessert.name }}</b></td>
+                    <td data-label="Описание">{{ dessert.description }}</td>
+                    <td data-label="Цена">{{ dessert.price|rub }} ₽</td>
+                    <td data-label="Действие">
+                        <button type="button" class="btn-small add-to-cart-btn" data-product-id="{{ dessert.pk|unlocalize }}"
+                                data-name="{{ dessert.name }}" data-price="{{ dessert.price|unlocalize }}"
+                                data-image="{{ dessert.image }}">ДОБАВИТЬ</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        </div>
+
+        <section class="events" id="cart-section">
+            <h2 class="section-title">🛒 КОРЗИНА</h2>
+            <div class="cart-wrap">
+                <div id="cartEmpty" class="muted-note">Корзина пуста. Добавьте позиции из меню.</div>
+                <div id="cartList"></div>
+
+                <div class="cart-footer">
+                    <div class="cart-total" id="cartTotal">Итого: 0 ₽</div>
+                    <button id="cartClear" class="cart-clear" type="button">ОЧИСТИТЬ</button>
+                    <button id="cartOrder" class="newsletter-btn" type="button"
+                            data-url="{% url 'shop:order_place_local' %}"
+                            data-login-url="{% url 'accounts:login_view' %}?next={% url 'shop:menu' %}%23cart-section">ЗАКАЗАТЬ</button>
+                </div>
+
+                <div id="cartMsg"></div>
+            </div>
+        </section>
+
+        <div class="finish-flag"></div>
+        <h3 class="subhead">Как это работает</h3>
+        <ul class="list-pad">
+            <li>Нажми на любую строку в таблице — откроется карточка с описанием.</li>
+        </ul>
+    </section>
+
+    {% include 'partials/product_modal.html' with cart_href='#cart-section' cart_label='К КОРЗИНЕ →' %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/product-modal.js' %}"></script>
+{% endblock %}

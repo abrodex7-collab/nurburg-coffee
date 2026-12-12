@@ -1,0 +1,27 @@
+{% extends 'layouts/app.html' %}
+{% load static %}
+
+{% block title %}О нас — Nürburg Coffee{% endblock %}
+
+{% block content %}
+<section class="events">
+    <h1 class="section-title">🏁 О НАС: NÜRBURG COFFEE</h1>
+    <p class="lead">Nürburg Coffee — тематическая кофейня, вдохновлённая легендарной трассой Nürburgring Nordschleife.</p>
+    <div class="row g-3 lab-bootstrap-grid">
+        <div class="col-md-6">
+            <article class="contact-card">
+                <h2 class="subhead">Кофе — повороты</h2>
+                <p class="p-wide">Названия напитков отсылают к знаковым участкам Nordschleife. Выбирайте интенсивность и характер вкуса — от спокойного круга до энергичного спринта.</p>
+                <a href="{% url 'shop:menu' %}" class="btn btn-primary">ВЫБРАТЬ КОФЕ →</a>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="contact-card">
+                <h2 class="subhead">Десерты — прямые</h2>
+                <p class="p-wide">В меню есть десерты, которые помогают сделать пит-стоп приятнее. Историю концепции можно прочитать на странице «Легенда».</p>
+                <a href="{% url 'shop:legend' %}" class="btn btn-secondary">ЧИТАТЬ ЛЕГЕНДУ →</a>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

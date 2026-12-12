@@ -1,0 +1,36 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Контакты — Nürburg Coffee{% endblock %}
+
+{% block content %}
+<section class="events">
+    <h1 class="section-title">📍 КОНТАКТЫ И РЕЖИМ РАБОТЫ</h1>
+    <p class="lead">Заезжайте на пит-стоп: место для кофе и небольшого отдыха в атмосфере автоспорта.</p>
+    <div class="row g-3 lab-bootstrap-grid">
+        <div class="col-md-6">
+            <article class="contact-card">
+                <h2 class="subhead">Где нас найти</h2>
+                <p class="p-wide"><b>Адрес:</b> г. Москва, ул. Тверская, 1</p>
+                <p class="p-wide"><b>Время работы:</b> ежедневно, 08:00–22:00</p>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="contact-card">
+                <h2 class="subhead">Обратная связь</h2>
+                <p class="p-wide">Оставьте сообщение. Поля проверяются формой Django, а при успешной отправке откроется главная страница.</p>
+                <form method="post" action="{% url 'feedback:send_feedback' %}" class="lab5-simple-form">
+                    {% csrf_token %}
+                    {{ feedback_form.non_field_errors }}
+                    {% for field in feedback_form %}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% for error in field.errors %}<p class="lab5-field-error">{{ error }}</p>{% endfor %}
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary">ОТПРАВИТЬ →</button>
+                </form>
+                <p class="muted-note">В режиме разработки данные сообщения выводятся в консоль Django.</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

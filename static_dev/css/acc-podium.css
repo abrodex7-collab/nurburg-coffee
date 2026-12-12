@@ -1,0 +1,58 @@
+/* Подиум личного кабинета */
+.acc-panel .acc-podium {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "silver gold bronze";
+    align-items: end;
+    gap: clamp(.25rem, 1vw, .65rem);
+    margin: 1rem 0 1.65rem;
+    border-bottom: 3px solid var(--race-red, #e10600);
+}
+
+.acc-podium .acc-podium__step {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    min-height: var(--step-height);
+    padding: .75rem .2rem;
+    border: 1px solid #505050;
+    border-top: 4px solid var(--step-color);
+    border-bottom: 0;
+    background: repeating-linear-gradient(135deg, #262626 0 2px, #202020 2px 5px);
+    text-align: center;
+}
+
+.acc-podium .acc-podium__step--1 {
+    grid-area: gold;
+    --step-height: 10.5rem;
+    --step-color: var(--porsche-gold, #fdb913);
+}
+.acc-podium .acc-podium__step--2 {
+    grid-area: silver;
+    --step-height: 8.75rem;
+    --step-color: #d2d8df;
+}
+.acc-podium .acc-podium__step--3 {
+    grid-area: bronze;
+    --step-height: 7rem;
+    --step-color: #e3a270;
+}
+
+.acc-podium__rank {
+    display: block;
+    color: var(--step-color);
+    font: clamp(1.75rem, 5vw, 3rem)/1 var(--font-head, sans-serif);
+}
+.acc-podium__step dt { color: #f5f5f5; }
+.acc-podium__step dd {
+    margin: .45rem 0 0;
+    color: #dedede;
+    line-height: 1.1;
+}
+.acc-podium__step dd strong {
+    display: block;
+    color: var(--step-color);
+    font-size: clamp(1.2rem, 4vw, 1.7rem);
+    font-variant-numeric: tabular-nums;
+}
+.acc-podium__step dd span { font-size: .9rem; }

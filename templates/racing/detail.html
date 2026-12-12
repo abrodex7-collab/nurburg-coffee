@@ -1,0 +1,44 @@
+{% extends "layouts/app.html" %}
+{% load static racing_time %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/acc-leaderboard.css' %}">{% endblock %}
+{% block title %}{{ competition.title }}{% endblock %}
+{% block content %}
+<section class="events">
+    {% if archived %}
+        <a class="btn btn-secondary acc-back" href="{% url 'racing:archive' %}">← Архив соревнований</a>
+    {% else %}
+        <a class="btn btn-secondary acc-back" href="{% url 'racing:list' %}">← Все соревнования</a>
+    {% endif %}
+    <h1 class="section-title">{{ competition.title }}</h1>
+    <p class="lead acc-track">{{ competition.get_track_display }} · {{ competition.get_mode_display }}</p>
+    <p>{{ competition.starts_at|date:"d.m.Y H:i" }} — {{ competition.ends_at|date:"d.m.Y H:i" }} (МСК)</p>
+    {% if can_join %}
+        {% if joined %}
+            <p class="acc-joined">Ты записан на соревнование.</p>
+        {% elif user.is_authenticated %}
+            <form method="post" action="{% url 'racing:join' competition.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-primary" type="submit">Записаться</button>
+            </form>
+        {% else %}
+            <a class="btn btn-primary" href="{% url 'accounts:login_view' %}?next={{ request.path|urlencode }}">Войти для участия</a>
+        {% endif %}
+    {% endif %}
+    <section class="acc-panel acc-board" aria-labelledby="acc-participants">
+        <h2 class="subhead" id="acc-participants">Участники · {{ participants|length }}</h2>
+        {% if participants %}
+            <ul class="acc-participant-list">
+                {% for nickname in participants %}<li>{{ nickname }}</li>{% endfor %}
+            </ul>
+        {% else %}<p>Пока никто не записался.</p>{% endif %}
+    </section>
+    <div{% if can_join %} data-acc-results="{% url 'racing:live_results' competition.pk %}"{% endif %}>
+        {% include 'racing/leaderboard.html' %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{{ block.super }}
+{% if can_join %}<script src="{% static 'js/acc-live.js' %}" defer></script>{% endif %}
+{% endblock %}

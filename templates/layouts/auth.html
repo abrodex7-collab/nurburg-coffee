@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block page_layout %}
+<main class="auth6-shell">
+  <section class="auth6-brand" aria-label="Nürburg Coffee — пространство пилота">
+    <span class="auth6-micro">NÜRBURG COFFEE / PIT STOP CLUB</span>
+    <div class="auth6-circle" aria-hidden="true"><span>73</span><small>ПОВОРОТА</small></div>
+    <div class="auth6-brand-bottom">
+      <span class="auth6-route">NORDSCHLEIFE · 20,832 KM</span>
+      <h2>ТВОЙ<br><em>СЛЕДУЮЩИЙ</em><br>КРУГ.</h2>
+      <div class="auth6-flag" aria-hidden="true"></div>
+      <p>Кофе, скорость и свой маршрут. На пит-лейн всегда есть место.</p>
+    </div>
+  </section>
+  <section class="auth6-panel" aria-label="{% block auth_kind %}Управление аккаунтом{% endblock %}">
+    <div class="auth6-topline"><a href="{% url 'shop:home' %}">← НА ГЛАВНУЮ</a><span>DRIVER ACCESS / 2026</span></div>
+    {% include 'partials/messages.html' %}
+    {% block content %}{% endblock %}
+  </section>
+</main>
+{% endblock %}

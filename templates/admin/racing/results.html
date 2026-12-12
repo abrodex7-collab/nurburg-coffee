@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="acc-admin-panel">
+<p>Выберите отчёт из каталога results и укажите фактическое начало сессии по московскому времени.</p>
+<ul>{% for report in reports %}<li>{{ report.filename }} — {{ report.ends_at }}</li>{% empty %}<li>Отчётов пока нет.</li>{% endfor %}</ul>
+</div>
+{% if not competition.finalized_at %}
+<form method="post" class="acc-admin-panel">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="acc-admin-actions">
+        <button class="button" name="action" value="import">Импортировать</button>
+        <button class="button default" name="action" value="finalize" formnovalidate>Зафиксировать итоги</button>
+    </div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+db.sqlite3
+media/
+staticfiles/
+static/fonts/
+static/css/fonts.local.css
+sent_emails/
+
+# ЛР7: экспорт БД и парольные файлы
+sqlite_backup.json
+*.dump
+postgres_backup.json
+
+.acc-runtime/

@@ -1,0 +1,35 @@
+{% extends 'layouts/app.html' %}
+{% load shop_tags %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+    <section class="events">
+        <h2 class="section-title">🏁 ОФОРМЛЕНИЕ ЗАКАЗА</h2>
+        <div class="cart-wrap">
+            {% for row in rows %}
+                <div class="cart-row">
+                    <div class="cart-name"><b>{{ row.name }}</b></div>
+                    <div class="cart-qty">{{ row.quantity }} шт.</div>
+                    <div class="cart-sub">{{ row.subtotal|rub }} ₽</div>
+                </div>
+            {% empty %}
+                <div class="muted-note">Корзина пуста. <a href="{% url 'shop:menu' %}">Вернуться в меню</a>.</div>
+            {% endfor %}
+
+            {% if rows %}
+                <div class="cart-footer">
+                    <div class="cart-total">Итого: {{ total|rub }} ₽</div>
+                    {% if user.is_authenticated %}
+                        <form action="{% url 'shop:order_place' %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-primary">ПОДТВЕРДИТЬ ЗАКАЗ</button>
+                        </form>
+                    {% else %}
+                        <p>Для оформления заказа <a href="{% url 'accounts:login_view' %}?next={% url 'shop:checkout' %}">войдите</a> или <a href="{% url 'accounts:register' %}">зарегистрируйтесь</a>.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

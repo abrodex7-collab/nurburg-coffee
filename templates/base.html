@@ -1,0 +1,25 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}Nürburg Coffee{% endblock %}</title>
+    {% include 'partials/fonts.html' %}
+    {# Локальная копия Bootstrap; собственная палитра подключается после неё. #}
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'assets/img/favicon-32x32.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'assets/img/apple-touch-icon.png' %}">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% include 'includes/header.html' %}
+        {% block page_layout %}{% endblock %}
+        <div class="checker-sep"></div>
+        {% include 'includes/footer.html' %}
+    </div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

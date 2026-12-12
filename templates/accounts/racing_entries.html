@@ -1,0 +1,32 @@
+{% load racing_time %}
+<div class="acc-history-list">
+{% for entry in entries %}
+<article class="acc-history-row">
+    <div>
+        <a href="{% url 'racing:detail' entry.competition_id %}"><strong>{{ entry.competition }}</strong></a>
+        <small>{{ entry.competition.get_track_display }} · {{ entry.competition.starts_at|date:"d.m.Y" }}</small>
+    </div>
+    <div class="acc-history-result">
+        <strong>{% if entry.place %}{{ entry.place }} место{% elif entry.competition.finalized_at %}Без зачётного места{% elif entry.best or entry.live_best %}Итоги не подведены{% else %}Нет зачётного круга{% endif %}</strong>
+        {% if entry.live_best and not entry.competition.finalized_at %}
+            {% if not entry.best or entry.live_best < entry.best %}<small>Лучший круг {{ entry.live_best|lap_time }} · предварительно</small>
+            {% else %}<small>Лучший круг {{ entry.best|lap_time }}</small>{% endif %}
+        {% elif entry.best %}<small>Лучший круг {{ entry.best|lap_time }}</small>{% endif %}
+    </div>
+    {% if show_laps %}
+    <details id="acc-laps-{{ entry.pk }}">
+        <summary>Круги ACC</summary>
+        <ul>{% for lap in entry.laps.all %}
+            <li>{{ lap.report.ends_at|date:"d.m.Y H:i" }} · {{ lap.time_ms|lap_time }}{% if not lap.valid %} · вне зачёта{% endif %}</li>
+        {% endfor %}
+        {% for lap in entry.pending_laps %}
+            <li>{{ lap.finished_at|date:"d.m.Y H:i:s" }} · {{ lap.time_ms|lap_time }} · {% if lap.valid %}предварительно{% else %}вне зачёта{% endif %}</li>
+        {% endfor %}
+        {% if not entry.pending_laps and not entry.lap_count %}<li>Кругов пока нет.</li>{% endif %}</ul>
+    </details>
+    {% endif %}
+</article>
+{% empty %}
+<p>{% if recent_only %}Здесь появятся соревнования с кругами из отчётов ACC.{% else %}Здесь появятся соревнования, на которые ты запишешься.{% endif %}</p>
+{% endfor %}
+</div>

@@ -1,0 +1,4 @@
+Django>=5.2,<6.0
+Pillow>=10.0
+# Драйвер PostgreSQL для Django (ЛР7)
+psycopg[binary]>=3.1,<4.0

@@ -1,0 +1,102 @@
+{% extends 'layouts/app.html' %}
+{% load static l10n shop_tags %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <div class="hero-text">
+            <h2><span>ЗЕЛЁНЫЙ АД</span> <br>В КАЖДОЙ ЧАШКЕ</h2>
+            <p>20,832 км · 73 поворота · 300 м высоты</p>
+            <div class="hero-buttons">
+                <a href="{% url 'shop:menu' %}" class="btn btn-primary">СМОТРЕТЬ МЕНЮ →</a>
+                <a href="{% url 'shop:menu' %}#cart-section" class="btn btn-secondary">СДЕЛАТЬ ЗАКАЗ</a>
+            </div>
+        </div>
+        <div class="hero-badge">73</div>
+    </section>
+
+    <section class="features">
+        {% for product in featured %}
+            <div class="feature-card feature-click js-product-open"
+                 data-slug="{{ product.slug }}" data-type="{{ product.type }}" data-name="{{ product.name }}"
+                 data-price="{{ product.price|unlocalize }}" data-desc="{{ product.description }}"
+                 data-img="{{ product.image }}" data-intensity="{{ product.intensity|default_if_none:'' }}">
+                <h3>{{ product.name }}</h3>
+                {% if product.is_coffee %}
+                    <div class="strength">Интенсивность: {{ product.intensity|default_if_none:'—' }}/10</div>
+                {% endif %}
+                <div class="price">{{ product.price|rub }} ₽</div>
+                <p class="feature-desc">{{ product.description }}</p>
+                <button type="button" class="btn-small add-to-cart-btn" data-product-id="{{ product.pk|unlocalize }}"
+                        data-name="{{ product.name }}" data-price="{{ product.price|unlocalize }}"
+                        data-image="{{ product.image }}">В КОРЗИНУ</button>
+            </div>
+        {% empty %}
+            <p class="muted-note">Меню пока пустое. Заполните его командой <code>python manage.py seed_products</code>.</p>
+        {% endfor %}
+    </section>
+
+    <div class="finish-flag"></div>
+
+    <section class="history">
+        <div class="history-text">
+            <h3>⏱ С 1927 НА СЦЕНЕ</h3>
+            <p>Вдохновлены Nordschleife: бариста — как механики на пит‑лейне, вкус — как идеальная траектория. Быстро, точно, красиво.</p>
+            <a href="{% url 'shop:legend' %}" class="history-link">Легенда →</a>
+        </div>
+        <div class="history-pit">PIT</div>
+    </section>
+
+    <section class="events">
+        <h2 class="section-title">🏁 БЛИЖАЙШИЕ СОБЫТИЯ</h2>
+        <div class="event-list">
+            <div class="event-item">
+                <span class="event-date">15.05.26</span>
+                <span class="event-name">Кубок “Bergwerk”</span>
+                <a href="{% url 'shop:menu' %}" class="event-link">→</a>
+            </div>
+            <div class="event-item">
+                <span class="event-date">22.05.26</span>
+                <span class="event-name">Ночь скорости и латте‑арта</span>
+                <a href="{% url 'shop:menu' %}" class="event-link">→</a>
+            </div>
+            <div class="event-item">
+                <span class="event-date">05.06.26</span>
+                <span class="event-name">Ring·Meet — встреча у Karussell</span>
+                <a href="{% url 'shop:menu' %}" class="event-link">→</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="events news">
+        <h2 class="section-title">📰 НОВОСТИ PIT STOP</h2>
+        <div class="news-grid">
+            <div class="news-card">
+                <h3>Новая обжарка недели</h3>
+                <img src="{% static 'assets/img/espresso.jpg' %}" alt="Кофе">
+                <p>Плотный эспрессо с шоколадными нотами. Доступен в формате двойного шота и в айс-версии.</p>
+            </div>
+            <div class="news-card">
+                <h3>Latte Art Night</h3>
+                <img src="{% static 'assets/img/latte.jpg' %}" alt="Латте">
+                <p>Каждую пятницу показываем базовые рисунки на пенке и даём попробовать себя за пит-стойкой.</p>
+            </div>
+            <div class="news-card">
+                <h3>Десерт недели</h3>
+                <img src="{% static 'assets/img/brownie.jpg' %}" alt="Десерт">
+                <p>Брауни с насыщенным вкусом. Идеально под фильтр или капучино.</p>
+            </div>
+        </div>
+    </section>
+
+    {% url 'shop:menu' as menu_url %}
+    {% with cart_href=menu_url|add:'#cart-section' %}
+        {% include 'partials/product_modal.html' with cart_label='В КОРЗИНУ →' %}
+    {% endwith %}
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/cart.js' %}"></script>
+    <script src="{% static 'js/product-modal.js' %}"></script>
+{% endblock %}

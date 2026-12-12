@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block page_layout %}
+<div class="layout">
+    <aside class="sidebar">
+        <div class="side-title">Меню сайта</div>
+        <button type="button" class="side-toggle" aria-controls="site-menu" aria-expanded="false">
+            Меню сайта <span aria-hidden="true"></span>
+        </button>
+        <div id="site-menu">
+            <nav class="side-nav" aria-label="Разделы сайта">
+                <a href="{% url 'racing:list' %}"{% if request.resolver_match.namespace == 'racing' %} class="active"{% endif %}>Соревнования ACC</a>
+                <a href="{% url 'shop:home' %}"{% if current_url_name == 'home' %} class="active"{% endif %}>Главная</a>
+                <a href="{% url 'shop:menu' %}"{% if current_url_name == 'menu' %} class="active"{% endif %}>Меню</a>
+                <a href="{% url 'shop:about' %}"{% if current_url_name == 'about' %} class="active"{% endif %}>О нас</a>
+                <a href="{% url 'shop:contacts' %}"{% if current_url_name == 'contacts' %} class="active"{% endif %}>Контакты</a>
+                <a href="{% url 'accounts:profile' %}"{% if current_url_name == 'profile' %} class="active"{% endif %}>Личный кабинет</a>
+                <a href="{% url 'shop:legend' %}"{% if current_url_name == 'legend' %} class="active"{% endif %}>Легенда</a>
+                <a href="{% url 'shop:reviews' %}"{% if current_url_name == 'reviews' %} class="active"{% endif %}>Отзывы</a>
+            </nav>
+
+            {% if user.is_authenticated %}
+                <div class="side-badge" style="margin-top: 20px;">
+                    <div style="margin-bottom: 10px;">Вы вошли как <b>{{ user.name }}</b></div>
+                    <form method="post" action="{% url 'accounts:logout_view' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-small" style="width: 100%; background: var(--race-red); border: none;">ВЫЙТИ</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="side-badge">
+                    <a href="{% url 'accounts:login_view' %}" class="btn-small" style="display: block; text-align: center; margin-bottom: 10px;">ВОЙТИ</a>
+                    <a href="{% url 'accounts:register' %}" class="btn-small" style="display: block; text-align: center;">РЕГИСТРАЦИЯ</a>
+                </div>
+            {% endif %}
+
+            <div class="side-badge side-hours">
+                <b>Режим:</b> 08:00–22:00<br>
+                <b>Формат:</b> “быстрый круг” / “долгий пит‑стоп”<br>
+                <b>Адрес:</b> г. Москва, ул. Тверская, 1
+            </div>
+        </div>
+    </aside>
+    <script src="{% static 'js/mobile-menu.js' %}" defer></script>
+
+    <main class="content">
+        {% block messages %}{% include 'partials/messages.html' %}{% endblock %}
+        {% block content %}{% endblock %}
+    </main>
+</div>
+{% endblock %}

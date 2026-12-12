@@ -1,0 +1,16 @@
+{% extends 'layouts/app.html' %}
+{% load static %}
+{% block head %}<link rel="stylesheet" href="{% static 'css/acc-history.css' %}">{% endblock %}
+{% block title %}Мои заезды{% endblock %}
+{% block content %}
+<section class="events">
+    <header class="acc-history-page-header">
+        <a class="btn btn-secondary" href="{% url 'accounts:profile' %}">← Личный кабинет</a>
+        <h1 class="section-title">Мои заезды</h1>
+    </header>
+    <div class="acc-panel" data-acc-results="{% url 'accounts:profile' %}?tab=racing&amp;fragment=1">
+        {% include 'accounts/racing_entries.html' with show_laps=True %}
+    </div>
+</section>
+{% endblock %}
+{% block scripts %}{{ block.super }}<script src="{% static 'js/acc-live.js' %}?history=1" defer></script>{% endblock %}

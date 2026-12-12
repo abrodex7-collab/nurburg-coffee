@@ -1,0 +1,23 @@
+{% extends "layouts/app.html" %}
+{% block title %}{% if archived %}Архив соревнований{% else %}Соревнования ACC{% endif %}{% endblock %}
+{% block content %}
+<section class="events">
+    <h1 class="section-title">{% if archived %}АРХИВ СОРЕВНОВАНИЙ{% else %}СОРЕВНОВАНИЯ ACC{% endif %}</h1>
+    {% if archived %}
+        <a class="btn btn-secondary acc-back" href="{% url 'racing:list' %}">← Все соревнования</a>
+    {% else %}
+        <a class="btn btn-secondary acc-back" href="{% url 'racing:archive' %}">Архив соревнований →</a>
+    {% endif %}
+    <div class="event-list">
+        {% for event in competitions %}
+            <div class="event-item">
+                <time class="event-date" datetime="{{ event.starts_at|date:'c' }}">{{ event.starts_at|date:"d.m.y" }}</time>
+                <span class="event-name">{{ event.title }} · {{ event.get_track_display }}</span>
+                <a class="event-link" href="{% url 'racing:detail' event.pk %}" aria-label="Открыть {{ event.title }}">→</a>
+            </div>
+        {% empty %}
+            <p>{% if archived %}Завершённых соревнований пока нет.{% else %}Текущих и предстоящих соревнований пока нет.{% endif %}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

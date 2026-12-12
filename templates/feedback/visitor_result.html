@@ -1,0 +1,16 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Результат анкеты — Nürburg Coffee{% endblock %}
+{% block content %}
+<section class="events">
+    <h1 class="section-title">🏁 АНКЕТА ПРИНЯТА</h1>
+    <div class="contact-card">
+        <h2 class="subhead">Посетитель</h2>
+        <p class="p-wide"><b>Имя:</b> {{ visitor.name }}</p>
+        <p class="p-wide"><b>Фамилия:</b> {{ visitor.surname }}</p>
+        <p class="p-wide"><b>Отчество:</b> {{ visitor.lastname|default:'—' }}</p>
+        <p class="p-wide"><b>Возраст:</b> {{ visitor.age }}</p>
+        <a href="{% url 'feedback:visitor_form' %}" class="btn btn-secondary">ЗАПОЛНИТЬ ЕЩЁ РАЗ</a>
+    </div>
+</section>
+{% endblock %}

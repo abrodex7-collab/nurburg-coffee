@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nürburg Coffee — Live Server, демо ЛР7</title>
+<link rel="stylesheet" href="../static_dev/css/bootstrap.min.css">
+<link rel="stylesheet" href="../static_dev/css/style.css">
+<style>.preview-ribbon{padding:10px 14px;border:2px dashed #fdb913;background:#181818;margin-bottom:18px}
+.demo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:15px}
+.demo-card{background:#2e2e2e;border-left:5px solid #e10600;padding:14px}
+.demo-card img{width:100%;height:145px;object-fit:cover;margin:8px 0}
+.demo-card h3{color:#fdb913}.demo-card p{font-size:1.1rem}
+</style></head><body><div class="container"><header>
+<div class="logo"><img src="../static_dev/assets/img/logo.png" width="190" alt="Nürburg Coffee"></div>
+<div class="header-tagline">Гоночный пит-стоп в мире кофе — Nordschleife</div></header>
+<div class="preview-ribbon"><strong>Учебный просмотр через VS Code Live Server.</strong>
+Страница статическая: формы, вход, заказы и PostgreSQL здесь не работают.
+Полный сайт открывайте через Django на порту 8000.</div>
+<section class="hero"><div class="hero-text"><h2><span>ЗЕЛЁНЫЙ АД</span><br>В КАЖДОЙ ЧАШКЕ</h2>
+<p>20,832 км · 73 поворота · 300 м высоты</p><a class="btn btn-primary" href="#preview-menu">НАШЕ МЕНЮ →</a></div></section>
+<section class="events" id="preview-menu"><h2 class="section-title">МЕНЮ · NÜRBURG COFFEE</h2><div class="demo-grid">
+<article class="demo-card"><h3>Bergwerk</h3><img src="../static_dev/assets/img/espresso.jpg" alt="Эспрессо"><p>Классический эспрессо, уверенный старт.</p></article>
+<article class="demo-card"><h3>Karussell</h3><img src="../static_dev/assets/img/cappuccino.jpg" alt="Капучино"><p>Мягкая молочная пенка и кофейный характер.</p></article>
+<article class="demo-card"><h3>Brownie</h3><img src="../static_dev/assets/img/brownie.jpg" alt="Брауни"><p>Десерт для короткой паузы на пит-стопе.</p></article>
+</div></section><p style="padding:20px 0">Проверяйте мобильную ширину экрана; полный Django-проект работает отдельно.</p></div></body></html>

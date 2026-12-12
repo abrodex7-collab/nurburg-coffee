@@ -1,0 +1,81 @@
+{% extends 'layouts/app.html' %}
+{% load static l10n shop_tags %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+<section class="events">
+    <h2 class="section-title">🏁 {{ product.name }} · {{ product.tag }}</h2>
+
+    <div class="contact-card">
+        <div class="modal-meta">
+            {% if product.is_coffee %}
+                Интенсивность: <b>{{ product.intensity|default_if_none:'—' }}/10</b> · Цена: <b>{{ product.price|rub }} ₽</b>
+            {% else %}
+                Цена: <b>{{ product.price|rub }} ₽</b>
+            {% endif %}
+        </div>
+
+        <img class="modal-img" src="{% static 'assets/img/'|add:product.image_file %}" alt="{{ product.name }}">
+
+        <p class="modal-desc">{{ product.description }}</p>
+
+        <h3 class="subhead">Ингредиенты</h3>
+        <ul class="list-wide">
+            {% for ingredient in product.ingredients_list %}
+                <li>{{ ingredient }}</li>
+            {% endfor %}
+        </ul>
+
+        {% if product.allergens_list %}
+            <p class="muted-note"><b>Аллергены:</b> {{ product.allergens_list|join:', ' }}.</p>
+        {% endif %}
+
+        <h3 class="subhead">{{ product.story_heading }}</h3>
+        {% for paragraph in product.story_paragraphs %}
+            <p class="p-wide">{{ paragraph }}</p>
+        {% endfor %}
+
+        <h3 class="subhead">Совет PIT STOP</h3>
+        <p class="p-wide">{{ product.pairing_text }}</p>
+
+        <div class="mt-14">
+            {% if product.is_active %}
+                <button type="button" class="btn-small add-to-cart-btn"
+                        data-product-id="{{ product.pk|unlocalize }}"
+                        data-name="{{ product.name }}"
+                        data-price="{{ product.price|unlocalize }}"
+                        data-image="{{ product.image }}">ДОБАВИТЬ В КОРЗИНУ</button>
+            {% endif %}
+
+            <a href="{% url 'shop:menu' %}#cart-section" class="btn btn-primary">ПЕРЕЙТИ В КОРЗИНУ →</a>
+            <a href="{% url 'shop:menu' %}" class="btn btn-secondary">НАЗАД В МЕНЮ</a>
+        </div>
+
+        {% if product.is_active %}
+        <div class="lab5-form-panel">
+            <h3 class="subhead">🏁 Быстрый заказ позиции</h3>
+            <p class="p-wide">Форма оформляет заказ одной позиции и сохраняет его в базе данных.</p>
+            {% if not user.is_authenticated %}
+                <p class="muted-note">Для оформления заказа потребуется
+                    <a href="{% url 'accounts:login_view' %}?next={{ request.path|urlencode }}">войти в аккаунт</a>.
+                </p>
+            {% endif %}
+            <form method="post" action="{% url 'shop:product_detail' slug=product.slug %}" class="lab5-simple-form">
+                {% csrf_token %}
+                {{ order_form.non_field_errors }}
+                <label for="{{ order_form.quantity.id_for_label }}">{{ order_form.quantity.label }}</label>
+                {{ order_form.quantity }}
+                {% for error in order_form.quantity.errors %}<p class="lab5-field-error">{{ error }}</p>{% endfor %}
+                <p class="muted-note">Цена за порцию: {{ product.price|rub }} ₽</p>
+                <button type="submit" class="btn btn-primary">ЗАКАЗАТЬ →</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}

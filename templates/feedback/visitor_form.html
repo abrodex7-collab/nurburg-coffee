@@ -1,0 +1,21 @@
+{% extends 'layouts/app.html' %}
+
+{% block title %}Анкета гостя — Nürburg Coffee{% endblock %}
+{% block content %}
+<section class="events">
+    <h1 class="section-title">🏁 АНКЕТА ГОСТЯ</h1>
+    <p class="lead">Лабораторная работа №5: форма Form, метод POST и проверка ФИО и возраста.</p>
+    <div class="contact-card lab5-form-panel">
+        <form method="post" action="{% url 'feedback:visitor_form' %}" class="lab5-simple-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<p class="lab5-field-error">{{ error }}</p>{% endfor %}
+            {% endfor %}
+            <button type="submit" class="btn btn-primary">ОТПРАВИТЬ →</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

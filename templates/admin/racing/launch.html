@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div class="acc-admin-panel">
+    <h2>{{ competition }}</h2>
+    <p>{{ competition.get_track_display }} · {{ competition.get_mode_display }}.
+    {% if competition.mode == 'race' %}
+        Квалификация {{ competition.qualifying_minutes }} мин., гонка {{ competition.session_minutes }} мин.
+    {% else %}
+        Тренировка {{ competition.session_minutes }} мин. Запусти сервер после начала соревнования и подключись сразу, чтобы ACC успел завершить сессию и записать отчёт.
+    {% endif %}</p>
+    <p>{% if competition.car_model is not None %}Монокласс {{ competition.get_car_model_display }}. Список допуска формируется из заявок при запуске.{% else %}Машины: {{ competition.get_car_group_display }}.{% endif %}</p>
+    <p>После завершения сессии сайт автоматически импортирует отчёт ACC, если найдёт соответствующие круги в журнале.</p>
+    <p>После окончания соревнования места рассчитываются автоматически.
+    {% if competition.mode == 'race' %}Для гонки нужен официальный финишный отчёт ACC.
+    {% else %}Для Time Attack нужны официальный отчёт и подтверждение валидных предварительных кругов.{% endif %}</p>
+    <p>Автоостановка в {{ competition.ends_at|date:"d.m.Y H:i:s" }} (МСК). Незавершённая сессия может остаться без отчёта.</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="button default">Запустить ACC</button>
+        <a class="button" href="{% url 'admin:racing_competition_change' competition.pk %}">Вернуться к настройкам</a>
+    </form>
+    <form method="post" action="{% url 'admin:racing_acc_stop' competition.pk %}" class="submit-row">
+        {% csrf_token %}
+        <p>Остановка отключит гонщиков. ACC может не сохранить отчёт незавершённой сессии.</p>
+        <label><input type="checkbox" name="confirm_stop" value="yes" required> Подтверждаю остановку</label>
+        <button type="submit" class="button">Остановить ACC</button>
+    </form>
+</div>
+{% endblock %}
